@@ -3,6 +3,7 @@ using MDMS.Application;
 using MDMS.Infrastructure;
 using MDMS.Infrastructure.Persistence;
 using MDMS.Infrastructure.Persistence.Seed;
+using MDMS.API.Helpers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -50,5 +51,28 @@ app.MapGet("/api/health", () => Results.Ok(new
 {
     status = "ready"
 }));
+
+if (args.Contains(
+    "--provision-password",
+    StringComparer.OrdinalIgnoreCase))
+{
+    if (!app.Environment.IsDevelopment())
+    {
+        Console.Error.WriteLine(
+            "Password provisioning is restricted to Development.");
+
+        Environment.ExitCode = 1;
+
+        return;
+    }
+
+    var success =
+        await PasswordProvisioning.RunAsync(
+            app.Services);
+
+    Environment.ExitCode = success ? 0 : 1;
+
+    return;
+}
 
 app.Run();

@@ -35,6 +35,15 @@ public class UserConfiguration
             .HasConversion<string>()
             .HasMaxLength(20);
 
+        builder.Property(u => u.PasswordHash)
+    .HasMaxLength(512);
+
+        builder.Property(u => u.MustChangePassword)
+            .HasDefaultValue(true);
+
+        builder.Property(u => u.LastLoginAt)
+            .IsRequired(false);
+
         builder.HasOne(x => x.Zone)
             .WithMany(x => x.Users)
             .HasForeignKey(x => x.ZoneId)

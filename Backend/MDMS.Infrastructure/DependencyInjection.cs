@@ -4,6 +4,10 @@ using MDMS.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using MDMS.Application.Interfaces.Security;
+using MDMS.Domain.Entities;
+using MDMS.Infrastructure.Security;
+using Microsoft.AspNetCore.Identity;
 
 namespace MDMS.Infrastructure;
 
@@ -37,6 +41,22 @@ public static class DependencyInjection
         services.AddScoped<INotificationRepository, NotificationRepository>();
 
         services.AddScoped<IAuditLogRepository, AuditLogRepository>();
+
+        services.Configure<PasswordHasherOptions>(options =>
+{
+    options.CompatibilityMode =
+        PasswordHasherCompatibilityMode.IdentityV3;
+
+    options.IterationCount = 210000;
+});
+
+        services.AddScoped<
+            IPasswordHasher<User>,
+            PasswordHasher<User>>();
+
+        services.AddScoped<
+            IPasswordService,
+            PasswordService>();
 
         return services;
     }
