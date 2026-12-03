@@ -36,6 +36,8 @@ public static class DependencyInjection
 
         services.AddScoped<INotificationRepository, NotificationRepository>();
 
+        services.AddScoped<IAuditLogRepository, AuditLogRepository>();
+
         return services;
     }
 }

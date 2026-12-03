@@ -24,6 +24,9 @@ public static class DependencyInjection
         services.AddScoped<
             INotificationService, NotificationService>();
 
+        services.AddScoped<
+            IAuditLogService, AuditLogService>();
+
         return services;
     }
 }
