@@ -1,0 +1,70 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+<section class="content-card settings-card" data-settings-tabs>
+    @if (Model.Page.Tabs.Count > 0)
+    {
+        <div class="tabs" role="tablist" aria-label="Settings sections">
+            @for (var index = 0; index < Model.Page.Tabs.Count; index++)
+            {
+                var tab = Model.Page.Tabs[index];
+                var key = tab.ToLowerInvariant().Replace(" ", "-");
+                <button type="button" id="tab-@key" class="tab-button @(index == 0 ? "active" : "")" role="tab" aria-controls="panel-@key" aria-selected="@(index == 0 ? "true" : "false")" data-tab-button data-tab="@key">@tab</button>
+            }
+        </div>
+    }
+
+    @if (Model.Page.Slug == "profile")
+    {
+        <div class="settings-panel" id="panel-profile" role="tabpanel" data-tab-panel="profile">
+            <div class="settings-grid">
+                <label class="form-field"><span>Full name</span><input type="text" placeholder="Loaded from customer profile" disabled /></label>
+                <label class="form-field"><span>Email address</span><input type="email" placeholder="Loaded from customer profile" disabled /></label>
+                <label class="form-field"><span>Phone number</span><input type="tel" placeholder="Loaded from customer profile" disabled /></label>
+                <label class="form-field"><span>Service zone</span><input type="text" placeholder="Loaded from account" disabled /></label>
+            </div>
+        </div>
+        <div class="settings-panel" id="panel-security" role="tabpanel" data-tab-panel="security" hidden>
+            <div class="settings-grid">
+                <label class="form-field"><span>Current password</span><input type="password" placeholder="Enter current password" disabled /></label>
+                <label class="form-field"><span>New password</span><input type="password" placeholder="Enter new password" disabled /></label>
+                <label class="form-field"><span>Confirm new password</span><input type="password" placeholder="Repeat new password" disabled /></label>
+            </div>
+            <p class="panel-note">Password changes will be enabled with Phase 2 authentication.</p>
+        </div>
+        <div class="settings-panel" id="panel-notifications" role="tabpanel" data-tab-panel="notifications" hidden>
+            <div class="settings-section"><div><strong>Notification preferences</strong><p>Choose how bill and meter updates are delivered.</p></div><label class="toggle-row"><span>Email notifications</span><input type="checkbox" checked disabled /><span class="toggle-track"></span></label><label class="toggle-row"><span>SMS notifications</span><input type="checkbox" disabled /><span class="toggle-track"></span></label></div>
+        </div>
+    }
+    else if (Model.Page.Role == "zone")
+    {
+        <div class="settings-panel" id="panel-thresholds" role="tabpanel" data-tab-panel="thresholds">
+            <div class="settings-grid">
+                <label class="form-field"><span>High consumption threshold (kWh)</span><input type="number" placeholder="From zone settings API" disabled /></label>
+                <label class="form-field"><span>Low consumption threshold (kWh)</span><input type="number" placeholder="From zone settings API" disabled /></label>
+                <label class="form-field"><span>Abnormal reading interval</span><input type="number" placeholder="Hours" disabled /></label>
+                <label class="form-field"><span>Inactive meter duration</span><input type="number" placeholder="Days" disabled /></label>
+            </div>
+        </div>
+        <div class="settings-panel" id="panel-notifications" role="tabpanel" data-tab-panel="notifications" hidden>
+            <div class="settings-section"><div><strong>Alert delivery</strong><p>Choose notification channels for this zone.</p></div><label class="toggle-row"><span>Email alerts</span><input type="checkbox" checked disabled /><span class="toggle-track"></span></label><label class="toggle-row"><span>SMS alerts</span><input type="checkbox" disabled /><span class="toggle-track"></span></label></div>
+        </div>
+    }
+    else
+    {
+        <div class="settings-panel" id="panel-general" role="tabpanel" data-tab-panel="general">
+            <div class="settings-grid">
+                <label class="form-field"><span>Data retention period</span><input type="number" placeholder="From enterprise settings API" disabled /></label>
+                <label class="form-field"><span>Audit log retention</span><input type="number" placeholder="Days" disabled /></label>
+                <label class="form-field"><span>Time zone</span><select disabled><option>Asia/Kolkata</option></select></label>
+                <label class="form-field"><span>Default currency</span><select disabled><option>INR · Indian Rupee</option></select></label>
+            </div>
+        </div>
+        <div class="settings-panel" id="panel-security" role="tabpanel" data-tab-panel="security" hidden>
+            <div class="settings-grid"><label class="form-field"><span>Auto logout after</span><input type="number" placeholder="Minutes" disabled /></label><label class="form-field"><span>Default language</span><select disabled><option>English</option></select></label></div>
+        </div>
+        <div class="settings-panel" id="panel-notifications" role="tabpanel" data-tab-panel="notifications" hidden>
+            <div class="settings-section"><div><strong>Default notifications</strong><p>Default channels for system alerts.</p></div><label class="toggle-row"><span>Email notifications</span><input type="checkbox" checked disabled /><span class="toggle-track"></span></label><label class="toggle-row"><span>SMS notifications</span><input type="checkbox" disabled /><span class="toggle-track"></span></label></div>
+        </div>
+    }
+
+    <div class="settings-actions"><span class="muted">Settings are read-only in this preview.</span><button class="button button-primary" type="button" disabled>Save changes</button></div>
+</section>

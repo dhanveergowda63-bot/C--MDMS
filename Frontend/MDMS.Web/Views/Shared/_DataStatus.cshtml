@@ -1,0 +1,13 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+@if (!string.IsNullOrWhiteSpace(Model.ApiError))
+{
+    <section class="notice notice-error" role="alert">
+        <span class="notice-icon">!</span>
+        <div><strong>Backend data is unavailable</strong><p>@Model.ApiError</p><small>GET <code>/@Model.Page.Endpoint</code></small></div>
+        <button class="button button-secondary" type="button" onclick="location.reload()">Retry</button>
+    </section>
+}
+else if (Model.ApiData is not null)
+{
+    <div class="connection-note"><span class="status-dot"></span><span>Connected to the MDMS API</span><code>GET /@Model.Page.Endpoint</code></div>
+}

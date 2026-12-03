@@ -1,0 +1,15 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+<header class="topbar">
+    <button class="icon-button mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>☰</button>
+    <a class="brand" href="/@Model.Page.Role/dashboard"><span class="brand-mark">ϟ</span><span>MDMS</span></a>
+    <span class="role-chip">@Model.Page.RoleLabel</span>
+    <div class="top-actions">
+        <label class="language-select"><span class="sr-only">Language</span><select aria-label="Language"><option>English</option><option>ಕನ್ನಡ</option><option>हिन्दी</option></select></label>
+        <a class="icon-button notification" aria-label="Alerts" href="/@Model.Page.Role/alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-count">3</span></a>
+        <button class="icon-button" type="button" id="theme-toggle" aria-label="Toggle theme">◐</button>
+        <details class="profile-menu">
+            <summary><span class="avatar">D</span><span class="profile-name">Demo User</span><span class="chevron">⌄</span></summary>
+            <div class="profile-dropdown"><strong>Demo User</strong><small>Phase 1 preview</small><a href="/profile?role=@Model.Page.Role">Profile &amp; Settings</a><a href="/profile?role=@Model.Page.Role">Settings</a><a href="/login">Logout (preview)</a></div>
+        </details>
+    </div>
+</header>

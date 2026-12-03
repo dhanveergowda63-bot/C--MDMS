@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web"><PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>  <UserSecretsId>1847b26f-5c9a-4c48-ac6d-c20d53b2c282</UserSecretsId>
+  </PropertyGroup><ItemGroup><ProjectReference Include="../MDMS.Application/MDMS.Application.csproj" /><ProjectReference Include="../MDMS.Infrastructure/MDMS.Infrastructure.csproj" /></ItemGroup><ItemGroup>
+  <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    <PrivateAssets>all</PrivateAssets>
+  </PackageReference>
+  <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
+</ItemGroup></Project>

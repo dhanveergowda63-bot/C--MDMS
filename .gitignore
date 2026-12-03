@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+.env
+**/.keys/
+.env
+bin/
+obj/
+.vs/

@@ -1,0 +1,22 @@
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Sign in";
+}
+<section class="auth-card">
+    <a class="brand auth-brand" href="/login"><span class="brand-mark">ϟ</span><span>MDMS</span></a>
+    <div class="auth-eyebrow">METER DATA MANAGEMENT SYSTEM</div>
+    <h1>Welcome back</h1>
+    <p class="auth-subtitle">Choose a workspace to preview the application.</p>
+    <form class="auth-form" action="#" onsubmit="return false">
+        <label class="form-field"><span>Email address</span><input type="email" placeholder="name@company.com" autocomplete="email" /></label>
+        <label class="form-field"><span>Password</span><input type="password" placeholder="Enter your password" autocomplete="current-password" /></label>
+        <div class="form-row"><label class="remember"><input type="checkbox" />Remember me</label><a href="/forgot-password">Forgot password?</a></div>
+    </form>
+    <div class="auth-divider"><span>Phase 1 development preview</span></div>
+    <div class="role-preview">
+        <a href="/user/dashboard"><span class="role-icon">♙</span><span><strong>End-user</strong><small>Customer workspace</small></span><span class="arrow">→</span></a>
+        <a href="/zone/dashboard"><span class="role-icon">⌖</span><span><strong>Zone Admin</strong><small>Assigned-zone workspace</small></span><span class="arrow">→</span></a>
+        <a href="/enterprise/dashboard"><span class="role-icon">▦</span><span><strong>Enterprise Admin</strong><small>Organisation workspace</small></span><span class="arrow">→</span></a>
+    </div>
+    <p class="auth-disclaimer">Authentication is a Phase 2 feature. These links are for navigation preview only.</p>
+</section>

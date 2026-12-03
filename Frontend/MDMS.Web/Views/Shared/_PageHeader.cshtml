@@ -1,0 +1,15 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+<section class="page-heading">
+    <div>
+        <div class="breadcrumb"><a href="/@Model.Page.Role/dashboard">@Model.Page.RoleLabel</a><span>/</span>@Model.Page.Title</div>
+        <h1>@Model.Page.Title</h1>
+        <p>@Model.Page.Subtitle</p>
+    </div>
+    <div class="heading-actions">
+        @if (!string.IsNullOrWhiteSpace(Model.Page.ActionLabel))
+        {
+            <button class="button button-primary" type="button" data-phase-action>@Model.Page.ActionLabel</button>
+        }
+        <button class="button button-secondary" type="button" onclick="location.reload()"><span aria-hidden="true">↻</span> Refresh</button>
+    </div>
+</section>

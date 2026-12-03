@@ -1,0 +1,40 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+<section class="dashboard-banner"><div><div class="eyebrow">ENERGY INTELLIGENCE / @Model.Page.RoleLabel.ToUpperInvariant()</div><h2>@(Model.Page.Role == "user" ? "Welcome to your energy workspace" : Model.Page.Role == "zone" ? "Zone operations overview" : "Enterprise operations overview")</h2><p>Read-only workspace · @(Model.ApiData is null ? "Awaiting backend data" : "API response received")</p></div><div class="preview-date">@DateTime.Today.ToString("dddd, dd MMM yyyy")</div></section>
+<section class="stats-grid" aria-label="Summary metrics">
+    @foreach (var stat in Model.Page.Stats)
+    {
+        <article class="stat-card">
+            <div class="stat-topline"><span class="stat-label">@stat.Label</span><span class="stat-symbol">@stat.Icon</span></div>
+            <div class="stat-value">@stat.Value</div>
+            <div class="stat-hint">@stat.Hint</div>
+        </article>
+    }
+</section>
+
+<div class="dashboard-grid">
+    <section class="content-card chart-card">
+        <div class="card-heading"><div><h2>@Model.Page.ChartTitle</h2><p>Consumption trend for the selected period</p></div><label class="period-select"><span class="sr-only">Chart time range</span><select aria-label="Chart time range">@if (Model.Page.Role == "user") { <option>Day</option> }<option>Week</option><option>Month</option>@if (Model.Page.Role != "zone") { <option>Year</option> }</select></label></div>
+        <div class="chart-empty" role="img" aria-label="Consumption chart awaiting API readings">
+            <div class="chart-y-axis"><span>High</span><span>Average</span><span>Low</span></div>
+            <div class="chart-grid-lines"><i></i><i></i><i></i><div class="chart-empty-message"><span class="chart-empty-icon">⌁</span><strong>Usage data will appear here</strong><small>Connect meter readings through the shared API</small></div></div>
+            <div class="chart-x-axis"><span>Start</span><span>Mid-period</span><span>Today</span></div>
+        </div>
+    </section>
+    <section class="content-card quick-actions-card">
+        <div class="card-heading"><div><h2>Quick actions</h2><p>Jump to a common task</p></div></div>
+        <div class="quick-actions">
+            @foreach (var action in Model.Page.QuickLinks)
+            {
+                <a class="quick-action" href="@action.Url"><span>@action.Label</span><span aria-hidden="true">→</span></a>
+            }
+        </div>
+    </section>
+</div>
+
+@if (Model.Page.Role == "enterprise")
+{
+    <section class="content-card lower-card">
+        <div class="card-heading"><div><h2>Recent critical alerts</h2><p>Items requiring attention across all zones</p></div><a class="text-link" href="/enterprise/alerts">View all alerts →</a></div>
+        @await Html.PartialAsync("_EmptyState", new EmptyStateModel("No critical alerts to display", "Alerts from the backend will appear here."))
+    </section>
+}

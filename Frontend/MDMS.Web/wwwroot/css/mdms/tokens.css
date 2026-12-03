@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f6fb;
+  --surface: #fff;
+  --surface-raised: #fff;
+  --surface-soft: #eef2f8;
+  --surface-hover: #eef2f8;
+  --border: #dce4ee;
+  --text: #172b46;
+  --text-muted: #60728a;
+  --primary: #087e8b;
+  --primary-hover: #087e8b;
+  --primary-soft: #e0f3f3;
+  --success: #087e8b;
+  --warning: #a9680d;
+  --danger: #b83c3c;
+  --info: #2f7d72;
+  --shadow-sm: 0 1px 3px rgba(21, 58, 26, .08);
+  --shadow-lg: 0 16px 44px rgba(21, 58, 26, .14);
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --header-height: 62px;
+  --sidebar-width: 248px;
+  --content-width: 1500px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101827;
+  --surface: #192538;
+  --surface-raised: #1d2b40;
+  --surface-soft: #26364c;
+  --surface-hover: #2b3d54;
+  --border: #34465d;
+  --text: #edf4ff;
+  --text-muted: #a9bbd0;
+  --primary: #5ed1d4;
+  --primary-hover: #78d8d9;
+  --primary-soft: #21444d;
+  --success: #78d8d9;
+  --warning: #e6b45a;
+  --danger: #f08a8a;
+  --info: #76b9ae;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .3);
+  --shadow-lg: 0 16px 44px rgba(0, 0, 0, .42);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+a { color: var(--primary); text-decoration: none; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+::selection { background: var(--primary-soft); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.muted { color: var(--text-muted); }
+.mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }

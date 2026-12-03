@@ -1,0 +1,13 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+<aside class="sidebar">
+    <div class="sidebar-context"><span class="context-icon">▦</span><span><strong>@Model.Page.RoleLabel</strong><small>MDMS workspace</small></span></div>
+    <div class="sidebar-caption">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+        @foreach (var item in Model.Navigation)
+        {
+            var active = Model.CurrentPath.Equals(item.Url, StringComparison.OrdinalIgnoreCase) || Model.CurrentPath.StartsWith(item.Url + "/", StringComparison.OrdinalIgnoreCase);
+            <a class="nav-link @(active ? "active" : "")" href="@item.Url" aria-current="@(active ? "page" : null)"><span class="nav-icon">@item.Icon</span><span>@item.Label</span></a>
+        }
+    </nav>
+    <label class="role-switch">Preview workspace<select aria-label="Preview workspace" onchange="location.href=this.value"><option value="/@Model.Page.Role/dashboard">@Model.Page.RoleLabel (current)</option><option value="/user/dashboard">End-user</option><option value="/zone/dashboard">Zone Admin</option><option value="/enterprise/dashboard">Enterprise Admin</option></select></label><div class="sidebar-footer"><span class="status-dot"></span><span>Development preview</span><span class="version">Phase 1</span></div>
+</aside>

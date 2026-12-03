@@ -1,0 +1,64 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+<section class="content-card">
+    <div class="card-heading"><div><h2>@Model.Page.Title</h2><p>Records from the shared MDMS backend</p></div><span class="badge badge-neutral">READ ONLY</span></div>
+    @if (Model.Page.Filters.Count > 0)
+    {
+        <div class="filters-bar">
+            @foreach (var filter in Model.Page.Filters)
+            {
+                if (filter.StartsWith("Search", StringComparison.OrdinalIgnoreCase))
+                {
+                    <label class="search-field"><span class="sr-only">@filter</span><span aria-hidden="true">⌕</span><input type="search" placeholder="@filter" data-table-search /></label>
+                }
+                else
+                {
+                    <label class="filter-field"><span class="sr-only">@filter</span><select aria-label="@filter"><option value="">@filter</option><option value="all">All</option><option value="active">Active</option><option value="pending">Pending</option><option value="resolved">Resolved</option></select></label>
+                }
+            }
+        </div>
+    }
+    @if (Model.ApiError is null)
+    {
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead><tr>@foreach (var column in Model.Page.Columns) { <th scope="col"><button type="button" class="sort-button">@column.Label <span aria-hidden="true">↕</span></button></th> }</tr></thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        @foreach (var column in Model.Page.Columns)
+                        {
+                            <td>
+                                @if (column.Key == "id" && HasDetails(Model.Page) && row.TryGetValue(column.Key, out var id) && !string.IsNullOrWhiteSpace(id))
+                                {
+                                    <a class="text-link mono" href="@DetailsUrl(Model.Page.Role, Model.Page.Slug, id)">@id</a>
+                                }
+                                else if (row.TryGetValue(column.Key, out var cell) && !string.IsNullOrWhiteSpace(cell))
+                                {
+                                    if (column.Key.Equals("status", StringComparison.OrdinalIgnoreCase) || column.Key.Equals("severity", StringComparison.OrdinalIgnoreCase))
+                                    { <span class="status-badge status-@cell.ToLowerInvariant().Replace(" ", "-")">@cell</span> }
+                                    else { @cell }
+                                }
+                                else { <span class="muted">—</span> }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.Rows.Count == 0)
+    {
+        @await Html.PartialAsync("_EmptyState", new EmptyStateModel("No records to show", "When records are available from the API, they will appear here."))
+    }
+    <div class="table-footer"><span data-row-count>@Model.Rows.Count records</span><div class="pagination"><button class="page-button" type="button" disabled data-prev aria-label="Previous page">‹</button><span class="page-current">1</span><button class="page-button" type="button" disabled data-next aria-label="Next page">›</button></div></div>
+    }
+</section>
+
+@functions {
+    private static string DetailsUrl(string role, string slug, string id) => $"/{role}/{slug}/{Uri.EscapeDataString(id)}";
+    private static bool HasDetails(PortalPageDefinition page) =>
+        (page.Role == "user" && page.Slug == "bills") ||
+        (page.Role == "zone" && (page.Slug == "meters" || page.Slug == "users")) ||
+        (page.Role == "enterprise" && page.Slug == "zones");
+}

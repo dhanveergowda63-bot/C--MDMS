@@ -1,0 +1,26 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+@{ Layout = null; }
+
+<partial name="_PageHeader" model="Model" />
+<partial name="_DataStatus" model="Model" />
+
+@switch (Model.Page.Kind)
+{
+    case "dashboard":
+        <partial name="_DashboardPage" model="Model" />
+        break;
+    case "chart-table":
+        <partial name="_ChartTablePage" model="Model" />
+        break;
+    case "details":
+        <partial name="_DetailsPage" model="Model" />
+        break;
+    case "settings":
+        <partial name="_SettingsPage" model="Model" />
+        break;
+    default:
+        <partial name="_TablePage" model="Model" />
+        break;
+}
+
+<div class="phase-note"><span>ⓘ</span><span>Phase 1 preview: pages are read-only. Sign-in, profile updates, payments and business data changes are not active.</span></div>

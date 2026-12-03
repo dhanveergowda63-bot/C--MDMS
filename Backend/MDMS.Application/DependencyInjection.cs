@@ -1,0 +1,20 @@
+using MDMS.Application.Interfaces.Services;
+using MDMS.Application.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace MDMS.Application;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddApplication(
+        this IServiceCollection services)
+    {
+        services.AddScoped<IMeterService, MeterService>();
+
+        services.AddScoped<IUserService, UserService>();
+
+        services.AddScoped<IZoneService, ZoneService>();
+
+        return services;
+    }
+}

@@ -1,0 +1,29 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7fbf7" />
+    <title>@Model.Page.Title · MDMS</title>
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('mdms.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+    </script>
+    <link rel="stylesheet" href="~/css/mdms/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mdms/shell.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mdms/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mdms/pages.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mdms/redesign.css" asp-append-version="true" />
+</head>
+<body>
+    <partial name="_Header" model="Model" />
+    <div class="nav-backdrop" data-nav-backdrop></div>
+    <partial name="_Sidebar" model="Model" />
+    <main class="main-content" id="main-content">
+        @RenderBody()
+    </main>
+    <script src="~/js/mdms.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+<script src="~/js/workspace.js" asp-append-version="true"></script>
+</body>
+</html>

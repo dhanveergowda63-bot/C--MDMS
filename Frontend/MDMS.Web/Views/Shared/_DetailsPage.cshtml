@@ -1,0 +1,16 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+@if (Model.Page.Slug == "bills-details") { <div class="heading-actions"><button class="button button-primary" onclick="window.print()">Print bill</button><button class="button button-secondary" disabled>Download PDF</button><button class="button button-secondary" disabled>Pay now</button></div> }
+<div class="details-grid">
+    <section class="content-card detail-card"><div class="card-heading"><div><h2>Record details</h2><p>Information supplied by the backend</p></div><span class="badge badge-neutral">READ ONLY</span></div>
+        @if (Model.ApiData is { ValueKind: System.Text.Json.JsonValueKind.Object } payload)
+        {
+            <dl class="detail-list">@foreach (var property in payload.EnumerateObject()) { <div><dt>@System.Text.RegularExpressions.Regex.Replace(property.Name, "([a-z])([A-Z])", "$1 $2")</dt><dd>@property.Value.ToString()</dd></div> }</dl>
+        }
+        else
+        {
+            @await Html.PartialAsync("_EmptyState", new EmptyStateModel("Details are unavailable", "Start the shared API to load this record."))
+        }
+    </section>
+    <section class="content-card chart-card"><div class="card-heading"><div><h2>Usage history</h2><p>Recent readings for this record</p></div></div><div class="chart-empty"><div class="chart-grid-lines"><i></i><i></i><i></i><div class="chart-empty-message"><span class="chart-empty-icon">⌁</span><strong>Reading history will appear here</strong></div></div></div></section>
+</div>
+<partial name="_TablePage" model="Model" />

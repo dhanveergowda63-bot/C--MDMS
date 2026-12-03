@@ -1,0 +1,1 @@
+<Solution><Project Path="Backend/MDMS.API/MDMS.API.csproj" /><Project Path="Backend/MDMS.Application/MDMS.Application.csproj" /><Project Path="Backend/MDMS.Domain/MDMS.Domain.csproj" /><Project Path="Backend/MDMS.Infrastructure/MDMS.Infrastructure.csproj" /><Project Path="Frontend/MDMS.Web/MDMS.Web.csproj" /></Solution>

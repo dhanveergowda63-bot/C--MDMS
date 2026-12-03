@@ -1,0 +1,6 @@
+@model Mdms.Web.ViewModels.Portal.PortalViewModel
+<section class="content-card chart-card">
+    <div class="card-heading"><div><h2>@Model.Page.ChartTitle</h2><p>Trend data returned by the API</p></div><label class="period-select"><span class="sr-only">Time range</span><select aria-label="Time range"><option>Week</option><option>Month</option><option>Year</option></select></label></div>
+    <div class="chart-empty chart-empty-wide" role="img" aria-label="Chart awaiting API data"><div class="chart-grid-lines"><i></i><i></i><i></i><div class="chart-empty-message"><span class="chart-empty-icon">⌁</span><strong>Chart data will appear here</strong><small>Choose a period after readings are available</small></div></div></div>
+</section>
+<partial name="_TablePage" model="Model" />
