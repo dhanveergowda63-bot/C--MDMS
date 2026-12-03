@@ -27,7 +27,11 @@ public static class DependencyInjection
         services.AddScoped<
             IAuditLogService, AuditLogService>();
 
-        services.AddScoped<IDashboardService, DashboardService>();
+        services.AddScoped<
+            IDashboardService, DashboardService>();
+
+        services.AddScoped<
+            IReportService, ReportService>();
 
         return services;
     }
