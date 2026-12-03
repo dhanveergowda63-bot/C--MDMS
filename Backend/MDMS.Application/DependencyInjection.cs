@@ -19,6 +19,11 @@ public static class DependencyInjection
 
         services.AddScoped<IReadingService, ReadingService>();
 
+        services.AddScoped<IAlertService, AlertService>();
+
+        services.AddScoped<
+            INotificationService, NotificationService>();
+
         return services;
     }
 }

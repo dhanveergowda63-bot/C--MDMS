@@ -32,6 +32,10 @@ public static class DependencyInjection
 
         services.AddScoped<IReadingRepository, ReadingRepository>();
 
+        services.AddScoped<IAlertRepository, AlertRepository>();
+
+        services.AddScoped<INotificationRepository, NotificationRepository>();
+
         return services;
     }
 }
