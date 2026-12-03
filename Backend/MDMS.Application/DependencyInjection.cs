@@ -17,6 +17,8 @@ public static class DependencyInjection
 
         services.AddScoped<IBillService, BillService>();
 
+        services.AddScoped<IReadingService, ReadingService>();
+
         return services;
     }
 }

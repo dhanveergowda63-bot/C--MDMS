@@ -30,6 +30,8 @@ public static class DependencyInjection
 
         services.AddScoped<IBillRepository, BillRepository>();
 
+        services.AddScoped<IReadingRepository, ReadingRepository>();
+
         return services;
     }
 }
