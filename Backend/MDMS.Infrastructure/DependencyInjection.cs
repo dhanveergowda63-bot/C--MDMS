@@ -58,6 +58,10 @@ public static class DependencyInjection
             IPasswordService,
             PasswordService>();
 
+        services.AddScoped<
+    IMeterCommandRepository,
+    MeterCommandRepository>();
+
         return services;
     }
 }

@@ -32,6 +32,10 @@ public static class DependencyInjection
 
         services.AddScoped<
             IReportService, ReportService>();
+        
+        services.AddScoped<
+    IMeterCommandService,
+    MeterCommandService>();
 
         return services;
     }
