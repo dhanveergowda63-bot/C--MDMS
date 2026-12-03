@@ -28,6 +28,8 @@ public static class DependencyInjection
 
         services.AddScoped<IZoneRepository, ZoneRepository>();
 
+        services.AddScoped<IBillRepository, BillRepository>();
+
         return services;
     }
 }
